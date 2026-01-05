@@ -31,6 +31,8 @@ A lightweight, native macOS clipboard manager with a beautiful liquid glass desi
 3. Extract and drag `ClipX.app` to your Applications folder
 4. Launch ClipX from Applications
 
+> **Note:** On first launch, macOS may show a security warning because the app isn't notarized. See [Troubleshooting](#troubleshooting) for how to open it.
+
 ### Option 2: Build from Source
 
 **Requirements:**
@@ -167,6 +169,35 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - [ ] iCloud sync
 - [ ] Snippet templates
 - [ ] Customizable themes
+
+## Troubleshooting
+
+### "ClipX can't be opened because Apple cannot check it for malicious software"
+
+This happens because the app isn't notarized with Apple. To open it:
+
+**Method 1: Right-click to open**
+1. Right-click (or Control-click) on `ClipX.app`
+2. Select **"Open"** from the context menu
+3. Click **"Open"** in the dialog that appears
+
+**Method 2: System Settings**
+1. Try to open ClipX normally (it will be blocked)
+2. Go to **System Settings > Privacy & Security**
+3. Scroll down to find "ClipX was blocked"
+4. Click **"Open Anyway"**
+
+### ClipX doesn't appear in the menu bar
+
+- Make sure you're looking at the **menu bar** (top of screen), not the Dock
+- The app runs as a menu bar app only - it won't appear in the Dock
+- Look for a clipboard icon in the menu bar
+
+### Clipboard items aren't being captured
+
+- Make sure the app is running (check for the clipboard icon in menu bar)
+- Try copying something and then clicking the menu bar icon
+- The app polls the clipboard every 0.5 seconds
 
 ## License
 
