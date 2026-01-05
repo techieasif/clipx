@@ -1,0 +1,184 @@
+# ClipX
+
+A lightweight, native macOS clipboard manager with a beautiful liquid glass design. ClipX lives in your menu bar and keeps track of everything you copy, making it easy to access your clipboard history.
+
+![macOS](https://img.shields.io/badge/macOS-14.0+-blue?style=flat-square&logo=apple)
+![Swift](https://img.shields.io/badge/Swift-5.9+-orange?style=flat-square&logo=swift)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+
+## Features
+
+- **Menu Bar App** - Lives quietly in your menu bar, always accessible
+- **Clipboard History** - Automatically saves everything you copy
+- **Multi-Type Support** - Text, rich text, images, and files
+- **Liquid Glass UI** - Beautiful translucent design that fits perfectly with macOS
+- **Search** - Quickly find items in your clipboard history
+- **Persistent Storage** - History survives app restarts
+- **Lightweight** - Native SwiftUI app with minimal resource usage
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/clipx-main.png" width="400" alt="ClipX Main Window">
+</p>
+
+## Installation
+
+### Option 1: Download Release (Recommended)
+
+1. Go to [Releases](https://github.com/techieasif/clipx/releases)
+2. Download the latest `ClipX.zip`
+3. Extract and drag `ClipX.app` to your Applications folder
+4. Launch ClipX from Applications
+
+### Option 2: Build from Source
+
+**Requirements:**
+- macOS 14.0 (Sonoma) or later
+- Xcode 15.0 or later
+
+```bash
+# Clone the repository
+git clone https://github.com/techieasif/clipx.git
+cd clipx
+
+# Open in Xcode
+open ClipX.xcodeproj
+
+# Build and run (Cmd+R) or archive for release
+```
+
+### Option 3: Homebrew (Coming Soon)
+
+```bash
+brew install --cask clipx
+```
+
+## Usage
+
+### Getting Started
+
+1. **Launch ClipX** - The app appears as a clipboard icon in your menu bar
+2. **Copy anything** - Text, images, files - ClipX captures it automatically
+3. **Click the menu bar icon** - View your clipboard history
+4. **Click any item** - Copies it back to your clipboard for pasting
+
+### Keyboard Shortcuts
+
+| Action | Shortcut |
+|--------|----------|
+| Open ClipX | Click menu bar icon |
+| Paste | `Cmd + V` (standard) |
+
+### Supported Content Types
+
+| Type | Description |
+|------|-------------|
+| Plain Text | Any copied text |
+| Rich Text | Formatted text (RTF) |
+| Images | Screenshots, copied images |
+| Files | File references |
+
+## Configuration
+
+Access settings via the menu bar icon > Settings (or `Cmd + ,`)
+
+- **Max History Items** - Set limit (50, 100, 200, or 500 items)
+- **Launch at Login** - Start ClipX automatically
+- **Clear History** - Remove all clipboard history
+
+## Building a Release
+
+To create a distributable app:
+
+```bash
+# In Xcode: Product > Archive
+# Then: Distribute App > Copy App
+```
+
+Or via command line:
+
+```bash
+# Build release version
+xcodebuild -project ClipX.xcodeproj \
+  -scheme ClipX \
+  -configuration Release \
+  -archivePath build/ClipX.xcarchive \
+  archive
+
+# Export app
+xcodebuild -exportArchive \
+  -archivePath build/ClipX.xcarchive \
+  -exportPath build/release \
+  -exportOptionsPlist ExportOptions.plist
+```
+
+## Project Structure
+
+```
+ClipX/
+├── ClipXApp.swift              # App entry point, menu bar setup
+├── Info.plist                  # App configuration
+├── ClipX.entitlements          # Permissions
+│
+├── Models/
+│   └── ClipboardItem.swift     # SwiftData model
+│
+├── Services/
+│   ├── ClipboardMonitor.swift  # Pasteboard monitoring
+│   └── HotkeyService.swift     # Global shortcuts
+│
+├── ViewModels/
+│   └── ClipboardViewModel.swift
+│
+└── Views/
+    ├── ContentView.swift       # Main popup view
+    ├── ClipboardItemRow.swift  # Item display
+    ├── SearchBar.swift
+    └── SettingsView.swift
+```
+
+## Technical Details
+
+- **Framework**: SwiftUI
+- **Storage**: SwiftData (persistent)
+- **Architecture**: MVVM
+- **Minimum OS**: macOS 14.0 (Sonoma)
+- **Clipboard Monitoring**: NSPasteboard polling (0.5s interval)
+
+## Privacy
+
+ClipX stores all clipboard data **locally on your Mac**. No data is sent to any server. Your clipboard history is stored in the app's container and can be cleared at any time from Settings.
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## Roadmap
+
+- [ ] Global keyboard shortcut to open popup
+- [ ] Pin favorite items
+- [ ] iCloud sync
+- [ ] Snippet templates
+- [ ] Customizable themes
+
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Acknowledgments
+
+- Built with SwiftUI and SwiftData
+- Inspired by clipboard managers like Paste, Maccy, and Clipy
+
+---
+
+<p align="center">
+  Made with care for the Mac
+</p>
