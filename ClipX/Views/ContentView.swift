@@ -64,6 +64,15 @@ struct ContentView: View {
                 .font(.system(size: 12))
                 .foregroundStyle(.secondary)
 
+            // Refresh button
+            Button(action: { viewModel.refresh() }) {
+                Image(systemName: "arrow.clockwise")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Refresh clipboard history")
+
             // Clear button
             if !viewModel.items.isEmpty {
                 Button(action: { viewModel.clearHistory() }) {
@@ -74,6 +83,15 @@ struct ContentView: View {
                 .buttonStyle(.plain)
                 .help("Clear all history")
             }
+
+            // Quit button
+            Button(action: { showQuitConfirmation() }) {
+                Image(systemName: "power")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .help("Quit ClipX")
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 12)
@@ -129,6 +147,25 @@ struct ContentView: View {
             Spacer()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    // MARK: - Quit Confirmation
+
+    private func showQuitConfirmation() {
+        // Dispatch async to allow the menu bar to close first, then show the alert
+        DispatchQueue.main.async {
+            let alert = NSAlert()
+            alert.messageText = "Quit ClipX?"
+            alert.informativeText = "Are you sure you want to quit ClipX?"
+            alert.alertStyle = .warning
+            alert.addButton(withTitle: "Quit")
+            alert.addButton(withTitle: "Cancel")
+
+            let response = alert.runModal()
+            if response == .alertFirstButtonReturn {
+                NSApplication.shared.terminate(nil)
+            }
+        }
     }
 
     // MARK: - Glass Background

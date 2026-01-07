@@ -151,6 +151,13 @@ final class ClipboardMonitor: ObservableObject {
         checkForChanges()
     }
 
+    /// Resets the content hash tracking, useful after clearing history
+    /// This ensures new clipboard items are captured even if they match previously seen content
+    func resetContentTracking() {
+        lastContentHash = 0
+        print("ClipboardMonitor: Reset content tracking")
+    }
+
     deinit {
         pollTimer?.invalidate()
     }

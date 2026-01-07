@@ -86,6 +86,19 @@ final class ClipboardViewModel {
 
         saveContext()
         loadItems()
+
+        // Reset the monitor's content tracking so new items are captured
+        clipboardMonitor.resetContentTracking()
+    }
+
+    /// Refreshes the clipboard history by reloading items and checking for new clipboard content
+    func refresh() {
+        // Reset content tracking to ensure any clipboard content is captured
+        clipboardMonitor.resetContentTracking()
+        // Force check the clipboard for any new content
+        clipboardMonitor.forceCheck()
+        // Reload items from storage
+        loadItems()
     }
 
     /// Copies an item back to the clipboard

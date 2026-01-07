@@ -15,6 +15,8 @@ A lightweight, native macOS clipboard manager with a beautiful liquid glass desi
 - **Search** - Quickly find items in your clipboard history
 - **Persistent Storage** - History survives app restarts
 - **Lightweight** - Native SwiftUI app with minimal resource usage
+- **Refresh** - Manual refresh button to reload clipboard history
+- **Quit Confirmation** - Prevents accidental app closure
 
 ## Screenshots
 
@@ -198,6 +200,12 @@ This happens because the app isn't notarized with Apple. To open it:
 - Make sure the app is running (check for the clipboard icon in menu bar)
 - Try copying something and then clicking the menu bar icon
 - The app polls the clipboard every 0.5 seconds
+- Click the **Refresh** button (↻) in the header to manually reload
+
+### Clipboard items not captured after clearing history
+
+- This issue has been fixed. If you still experience it, click the Refresh button
+- The app now properly resets its content tracking when history is cleared
 
 ## License
 
